@@ -10,3 +10,16 @@ Count successful captures, group by order, and offset only a processed refund at
 
 ## 3. Test a real local HTTP round trip
 The provided gateway simulator sent 3,740 requests on its default seed. The local endpoint returned 3,739 successful responses and rejected the invalid signature. SQLite kept 3,619 distinct event IDs. The same month’s nine reports and verified inbox produced 48 candidate findings and zero unexplained paise. This is a local result, not a score from Pilgrim. The interface exposes order evidence, a filterable queue, signed net totals and an unfiltered CSV download.
+
+## 4. Verify the starter
+Eight local Python tests cover invalid signatures, mismatched headers, retries, event conflicts, currency precision, another reporting period, late delivery, unrelated credits, the original pack and a mocked Slack request. Separate local HTTP checks compared the download with the generated CSV. JavaScript filtering, pagination and lookup were exercised against the real local API using a simulated DOM. No visual browser QA, hosted deployment, real Slack delivery, public Git push or submission has been performed.
+
+## Assumptions and remaining work
+* Use one store month per import. An attempt without a store order is in scope only if its IST timestamp is in that month. For an order present in the store, allow an attempt through the cutoff. Treat the latest bank row as end of day. COD becomes overdue only after 10 calendar days. Gateway items get two days.
+* Use reported fees and tax for all captures. Where a signed capture has no CSV fee, use its payout fee when available, otherwise zero provisionally. Missing payouts are shown net. Overpayment and orphan credit reduce the signed gap. Full duplicate reversals appear in history. Open and lost disputes through the cutoff reduce expected receipts, while won and future disputes do not.
+* The mock gateway is a simulator. A separate outbound Slack integration is provided and requires a private test workspace, configuration and live verification. Check the detailed portal rules for what qualifies.
+* These are review candidates. A zero net residual alone does not prove every classification is correct. A processed refund is gateway evidence, not a customer bank receipt.
+* The code assumes consistent gateway and order identifiers across files, one COD report row per order, one settlement item per entity, single-capture prepaid purchases and the supplied CSV schemas. It does not model legitimate split tenders, partial batch allocations, cross-period carryovers, multiple currencies or conflicting source amounts in signed versus exported evidence. A confirmed capture takes priority over a failed attempt. The implementation targets fictional challenge data and has no multi-user authorization.
+
+## 5. Handoff
+Added a local run guide and an optional Docker deployment template. The integration preview and template still need verification with a private test channel and hosting environment.

@@ -137,6 +137,8 @@ def reconcile(period, files, events):
                 paid = paise(row["remitted_amount"])
                 ref = row["remittance_ref"]
                 history[oid].append(f"Courier remitted ₹{rupees(paid)} in {ref}.")
+                history[oid].append("Bank matched this batch." if bank[ref]==batches[ref]
+                                    else "Bank credit for this batch needs review.")
                 if paid != price:
                     flag("COD_SHORT" if paid < price else "COD_EXCESS", oid, row["awb"], price-paid,
                          f"Courier collected ₹{row['cod_collected']} and remitted ₹{rupees(paid)} against ₹{rupees(price)} due.")

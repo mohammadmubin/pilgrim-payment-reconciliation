@@ -86,7 +86,9 @@ def replay(folder):
     old = SECRET
     SECRET = secrets.token_hex(32)
     try:
-        with make_server("127.0.0.1", 0, app, handler_class=Quiet) as srv:
+        # Keep one connection open to avoid checkpointing SQLite after each delivery.
+        with connect(DB) as keep_open, make_server("127.0.0.1", 0, app, handler_class=Quiet) as srv:
+            keep_open.execute("SELECT count(*) FROM active").fetchone()
             worker = threading.Thread(target=srv.serve_forever, daemon=True)
             worker.start()
             try:
@@ -115,7 +117,15 @@ def main():
     args = parser.parse_args()
     print("Loading reports into SQLite...",flush=True)
     load_reports(DB, args.data)
-    if not args.no_replay and (args.replay or not evidence(DB)[2]):
+    events_file = args.data/"webhook_events.jsonl"
+    with connect(DB) as db:
+        saved = db.execute("SELECT count(*) FROM inbox WHERE period=(SELECT period FROM active)").fetchone()[0]
+    if not args.no_replay and events_file.exists():
+        with events_file.open(encoding="utf-8") as source:
+            needs_replay = args.replay or saved < sum(1 for line in source if line.strip())
+    else:
+        needs_replay = False
+    if needs_replay:
         print("Replaying signed events locally. One invalid signature is expected.",flush=True)
         replay(args.data)
     data = report()
