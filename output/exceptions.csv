@@ -1,0 +1,49 @@
+issue_type,order_id,payment_id,amount,explanation
+MISSING_BANK_CREDIT,,setl_t7rhN3EfRde7,79720.43,Batch UTR231010945975 should credit ₹79720.43 but the bank shows ₹0.00.
+COD_OVERDUE,PG101225,,2548.30,No remittance is recorded more than 10 days after delivery.
+DUPLICATE_PAYMENT,PG102291,8607803914,2427.30,An extra capture after 5057220218 has ₹2427.30 still unreturned.
+DUPLICATE_PAYMENT,PG103813,pay_GGr4yY3pfPseKX,1917.60,An extra capture after pay_W3TcxYEJDbrBus has ₹1917.60 still unreturned.
+COD_OVERDUE,PG103598,,1598.00,No remittance is recorded more than 10 days after delivery.
+COD_OVERDUE,PG100388,,1499.00,No remittance is recorded more than 10 days after delivery.
+PAID_WITHOUT_CAPTURE,PG102851,pay_zrLaKBXvZ3xZxY,1278.40,No successful capture supports this order in the available evidence.
+DUPLICATE_PAYMENT,PG101955,3800960584,1198.50,An extra capture after 2633335751 has ₹1198.50 still unreturned.
+FAILED_REFUND,PG104189,9639052986,1198.50,Refund rfnd_sfGP2HF2pVsJ failed and the customer still needs review.
+PAID_WITHOUT_CAPTURE,PG100439,pay_vBDpL3y2PGnYDg,1198.50,No successful capture supports this order in the available evidence.
+MISSING_SETTLEMENT,PG101424,pay_kSghNrLCKVs4S6,1170.70,No matching payout item appears after the two-day settlement window.
+ORPHAN_PAYMENT,PG953665,pay_5bvnNByBysqCRi,1098.00,The gateway captured money for an order absent from this month's store file.
+MISSING_SETTLEMENT,PG104827,7100124334,1073.39,No matching payout item appears after the two-day settlement window.
+MISSING_SETTLEMENT,PG100231,3889041823,994.64,No matching payout item appears after the two-day settlement window.
+COD_OVERDUE,PG102702,,958.40,No remittance is recorded more than 10 days after delivery.
+MISSING_SETTLEMENT,PG100579,pay_hwnQYMeXcZJwxB,935.78,No matching payout item appears after the two-day settlement window.
+ORPHAN_PAYMENT,PG940139,pay_NTQaxis3kcnGTm,899.00,The gateway captured money for an order absent from this month's store file.
+COD_OVERDUE,PG104374,,878.40,No remittance is recorded more than 10 days after delivery.
+MISSING_SETTLEMENT,PG103482,pay_ieYje6XD4pm9Cu,876.81,No matching payout item appears after the two-day settlement window.
+PAID_WITHOUT_CAPTURE,PG101724,7433112483,809.10,No successful capture supports this order in the available evidence.
+MISSING_SETTLEMENT,PG104059,pay_2N2bhMrvtEzbr5,780.14,No matching payout item appears after the two-day settlement window.
+DUPLICATE_PAYMENT,PG100986,6205587187,719.20,An extra capture after 3652796264 has ₹719.20 still unreturned.
+COD_OVERDUE,PG104273,,678.30,No remittance is recorded more than 10 days after delivery.
+ORPHAN_PAYMENT,PG941819,pay_RMwLqHeGLRyMDq,649.00,The gateway captured money for an order absent from this month's store file.
+ORPHAN_PAYMENT,PG986829,pay_Lr9HXVJYqVwKiR,649.00,The gateway captured money for an order absent from this month's store file.
+COD_OVERDUE,PG104138,,559.20,No remittance is recorded more than 10 days after delivery.
+FAILED_REFUND,PG102478,pay_Fs9jQMFXLnCD7h,549.00,Refund rfnd_fECDNc6adAdP failed and the customer still needs review.
+MISSING_SETTLEMENT,PG101879,9131261832,536.69,No matching payout item appears after the two-day settlement window.
+COD_OVERDUE,PG104322,,528.20,No remittance is recorded more than 10 days after delivery.
+ORPHAN_PAYMENT,PG914441,pay_CXph9AFMvSvTKw,499.00,The gateway captured money for an order absent from this month's store file.
+ORPHAN_PAYMENT,PG950081,pay_KsHhkpVJ2cyANK,499.00,The gateway captured money for an order absent from this month's store file.
+COD_OVERDUE,PG100100,,498.00,No remittance is recorded more than 10 days after delivery.
+FAILED_REFUND,PG104172,pay_axwTPCmaB5UKm8,498.00,Refund rfnd_mwzgrjmE2YpT failed and the customer still needs review.
+PAID_WITHOUT_CAPTURE,PG102554,pay_kTaVQ2q4ST72Jm,460.75,No successful capture supports this order in the available evidence.
+FAILED_REFUND,PG101554,pay_hJPJ8Va7zSTgHC,448.20,Refund rfnd_uXdzDbns9XWt failed and the customer still needs review.
+COD_OVERDUE,PG102113,,385.75,No remittance is recorded more than 10 days after delivery.
+PAID_WITHOUT_CAPTURE,PG104737,pay_8XvNpB8CR2Tsy2,363.10,No successful capture supports this order in the available evidence.
+BANK_SHORTFALL,,84124710,250.00,Batch UTR919520984634 should credit ₹23633.04 but the bank shows ₹23383.04.
+AMOUNT_MISMATCH,PG100578,pay_wQ75QqRqp3UPEB,200.00,Store total ₹718.20 differs from the ₹518.20 captured.
+AMOUNT_MISMATCH,PG102267,pay_stp83vjUb24swy,200.00,Store total ₹998.00 differs from the ₹798.00 captured.
+AMOUNT_MISMATCH,PG104207,pay_9cLuWvzasfAPLe,150.00,Store total ₹328.20 differs from the ₹178.20 captured.
+COD_SHORT,PG101333,642491485961,150.00,Courier collected ₹1348.50 and remitted ₹1198.50 against ₹1348.50 due.
+COD_SHORT,PG102367,027679918244,100.00,Courier collected ₹549.00 and remitted ₹449.00 against ₹549.00 due.
+COD_SHORT,PG103199,832420095410,100.00,Courier collected ₹799.00 and remitted ₹699.00 against ₹799.00 due.
+COD_SHORT,PG103552,629772916169,100.00,Courier collected ₹798.00 and remitted ₹698.00 against ₹798.00 due.
+COD_SHORT,PG104372,716892321711,100.00,Courier collected ₹899.00 and remitted ₹799.00 against ₹899.00 due.
+AMOUNT_MISMATCH,PG100899,pay_XgMy97iRqejNAv,50.00,Store total ₹1144.95 differs from the ₹1094.95 captured.
+AMOUNT_MISMATCH,PG104690,4956225650,50.00,Store total ₹748.50 differs from the ₹698.50 captured.

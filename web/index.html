@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Ledger · Payment reconciliation</title>
+ <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+ <script src="/ui.js" defer></script>
+</head>
+<body>
+<header><nav>
+ <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#18a080" d="M2 2h11v28H2zM18 2h12v11H18zM18 18h12v12H18z"/></svg>Ledger</div>
+ <span class="section">Finance</span><span class="status" id="status">Reading records…</span>
+</nav></header>
+<main>
+ <div class="intro"><div><div class="eyebrow" id="dates">MONTHLY REVIEW</div>
+  <h1>Payment reconciliation</h1><div id="context" class="muted"></div></div>
+  <a href="/api/exceptions.csv" class="primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</a>
+ </div>
+ <section class="summary" aria-label="Monthly totals">
+  <div class="tiles">
+   <div><span>Expected net</span><strong id="expected">—</strong><small>After fees and deductions</small></div>
+   <div><span>Received</span><strong id="received">—</strong><small>Matched bank credits</small></div>
+   <div><span>In transit</span><strong id="transit">—</strong><small>Within payment windows</small></div>
+   <div><span>Net exceptions</span><strong id="impact">—</strong><small>Shortfalls less excesses</small></div>
+  </div>
+  <details><summary><span id="check">Calculating balance</span><span>View breakdown</span></summary>
+   <div id="breakdown"></div>
+  </details>
+ </section>
+ <div class="titlebar"><h2>Exceptions <span id="count"></span></h2>
+  <button id="lookup" type="button">Look up any order ↗</button>
+ </div>
+ <section class="panel">
+  <div class="filters">
+   <input id="search" aria-label="Search exceptions" placeholder="Search order, payment or bank reference" type="search">
+   <select id="type" aria-label="Exception type"><option value="">All issue types</option></select>
+   <select id="sort" aria-label="Sort exceptions"><option value="desc">Highest amount first</option><option value="asc">Lowest amount first</option></select>
+  </div>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Issue</th><th>Order / Reference</th><th>Why it was flagged</th><th>At stake</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+  <div class="foot"><span id="shown"></span><div><button id="prev">Previous</button><button id="next">Next</button></div></div>
+ </section>
+ <p class="note">Amounts at stake are positive. A failed refund needs follow-up even when it has no effect on the bank balance.</p>
+</main>
+<dialog id="drawer">
+ <div class="titlebar"><h2>Order history</h2><button id="close" aria-label="Close">Close</button></div>
+ <form id="find"><input id="order" aria-label="Order ID" placeholder="Enter a store order ID" required><button class="primary">Find</button></form>
+ <p id="result" aria-live="polite"></p><ol id="steps"></ol>
+</dialog>
+</body></html>
