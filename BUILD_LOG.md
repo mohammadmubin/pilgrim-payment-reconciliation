@@ -23,3 +23,64 @@ Eight local Python tests cover invalid signatures, mismatched headers, retries, 
 
 ## 5. Handoff
 Added a local run guide and an optional Docker deployment template. The integration preview and template still need verification with a private test channel and hosting environment.
+
+## 6. Deployment and Final Validation - 21 December 2026
+
+This entry updates the earlier local development status.
+
+### Deployment
+- Deployed using Docker and Gunicorn on Render.
+- Hosted in the Singapore region.
+- Connected the GitHub repository for automatic deployment.
+- Configured environment variables and the health check endpoint.
+
+Live application:
+https://pilgrim-payment-reconciliation.onrender.com
+
+### Reconciliation Results
+- Orders processed: 5,000
+- Verified webhook events: 3,619
+- Exceptions identified: 48
+- Expected net: INR 5,361,271.86
+- Received: INR 5,084,720.13
+- In transit: INR 185,327.35
+- Net exceptions: INR 91,224.38
+- Unexplained difference: INR 0.00
+
+### Hosted replay
+Tested the deployed webhook endpoint using the supplied simulator.
+
+- Total requests: 12
+- Successful responses: 11
+- Expected rejection: 1
+- Outstanding failures after retries: 0
+
+The event count and financial totals remained unchanged after replay.
+
+### Third-Party Integration
+Integrated Slack Incoming Webhooks with a private finance-alerts channel.
+Successfully delivered a reconciliation summary using the local Python notification command.
+
+### Testing
+All eight automated Python tests passed.
+Verified order history, duplicate payments, refunds and CSV export.
+
+### Challenges and Solutions
+- Resolved Slack authentication errors by updating webhook configuration.
+- Corrected webhook secret handling during deployed endpoint testing.
+- Prevented duplicate transaction counting using unique event IDs.
+- Handled different currency units and timezone formats.
+
+### Future Improvements
+- Persistent database storage across Render restarts.
+- Automated Slack notifications.
+- Role-based authentication.
+- Support for split payments and additional payment gateways.
+
+### AI Assistance
+ChatGPT and OpenAI Codex assisted with architecture, implementation,
+testing, debugging, deployment guidance and documentation.
+The original AI-generated implementation commits are preserved.
+My work included local execution, GitHub setup, deployment,
+Slack configuration and validation of the application.
+
